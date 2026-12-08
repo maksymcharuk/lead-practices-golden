@@ -1,0 +1,18 @@
+# Render Blueprint (ADR-0003). One free service runs the API and serves the web app.
+services:
+  - type: web
+    name: lead-practices-golden
+    runtime: node
+    plan: free
+    region: frankfurt # Keep the Neon project in the same region (aws-eu-central-1).
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci --include=dev && npm run build
+    # Pre-deploy commands need a paid plan, so migrations run on start. Both steps are repeatable.
+    startCommand: npm run db:migrate && npm run db:seed && exec node apps/api/src/main.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL # Neon's direct connection string, because migrations need it.
+        sync: false
