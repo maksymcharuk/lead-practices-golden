@@ -1,0 +1,10 @@
+# Allow only what the API image needs, so secrets and build output can never end up in it.
+*
+!package.json
+!package-lock.json
+!apps/api/package.json
+!apps/api/src
+!apps/api/drizzle
+!apps/web/package.json
+!packages/contracts/package.json
+!packages/contracts/src

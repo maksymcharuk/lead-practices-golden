@@ -22,6 +22,7 @@
     "typecheck": "npm run typecheck --workspaces && tsc -p e2e",
     "test": "npm test --workspaces --if-present",
     "build": "npm run build -w web",
+    "image:build": "docker build --file apps/api/Dockerfile --tag lead-practices-golden-api .",
     "i18n:extract": "npm run i18n:extract -w web",
     "e2e": "playwright test"
   },
