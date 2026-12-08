@@ -1,0 +1,28 @@
+<h1 i18n="@@status.heading">System status</h1>
+
+<div role="status">
+  @let state = store.state();
+  @switch (state.kind) {
+    @case ('loading') {
+      <p i18n="@@status.loading">Checking. This can take a minute if the server was asleep.</p>
+    }
+    @case ('success') {
+      <app-status-summary [status]="state.status" />
+    }
+    @case ('error') {
+      <p i18n="@@status.error">
+        The status could not be loaded. Check your connection and try again.
+      </p>
+    }
+  }
+</div>
+
+<!-- aria-disabled keeps keyboard focus on the button while it loads. -->
+<button
+  type="button"
+  [attr.aria-disabled]="store.isLoading()"
+  (click)="store.load()"
+  i18n="@@status.checkAgain"
+>
+  Check again
+</button>

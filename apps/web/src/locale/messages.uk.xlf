@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="uk">
+  <file id="ngi18n" original="ng.template">
+    <unit id="app.name">
+      <segment>
+        <source>Visit board</source>
+        <target>Дошка візитів</target>
+      </segment>
+    </unit>
+    <unit id="app.language">
+      <segment>
+        <source>Language</source>
+        <target>Мова</target>
+      </segment>
+    </unit>
+    <unit id="page.status.title">
+      <segment>
+        <source>System status – Visit board</source>
+        <target>Стан системи – Дошка візитів</target>
+      </segment>
+    </unit>
+    <unit id="status.heading">
+      <segment>
+        <source>System status</source>
+        <target>Стан системи</target>
+      </segment>
+    </unit>
+    <unit id="status.loading">
+      <segment>
+        <source>Checking. This can take a minute if the server was asleep.</source>
+        <target>Перевіряємо. Якщо сервер був у режимі сну, це може тривати близько хвилини.</target>
+      </segment>
+    </unit>
+    <unit id="status.error">
+      <segment>
+        <source>The status could not be loaded. Check your connection and try again.</source>
+        <target>Не вдалося завантажити стан. Перевірте з’єднання та спробуйте ще раз.</target>
+      </segment>
+    </unit>
+    <unit id="status.checkAgain">
+      <segment>
+        <source>Check again</source>
+        <target>Перевірити ще раз</target>
+      </segment>
+    </unit>
+    <unit id="status.up">
+      <segment>
+        <source>The API and the database are working.</source>
+        <target>API і база даних працюють.</target>
+      </segment>
+    </unit>
+    <unit id="status.databaseDown">
+      <segment>
+        <source>The API is working, but it cannot reach the database.</source>
+        <target>API працює, але не може з’єднатися з базою даних.</target>
+      </segment>
+    </unit>
+    <unit id="status.checkedAt">
+      <segment>
+        <source>Checked at <ph id="0" equiv="INTERPOLATION" disp="{{ status().checkedAt | date: &apos;mediumTime&apos; }}"/></source>
+        <target>Перевірено о <ph id="0" equiv="INTERPOLATION" disp="{{ status().checkedAt | date: &apos;mediumTime&apos; }}"/></target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
