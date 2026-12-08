@@ -1,6 +1,6 @@
 # ADR-0003: Free hosting on Render and Neon
 
-- Status: Accepted
+- Status: Superseded by ADR-0009. The spike results still apply, and this setup stays live until the new one works
 - Date: 2026-12-07
 - Deciders: Maksym Charuk
 

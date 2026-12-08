@@ -1,6 +1,6 @@
 # ADR-0009: CDN for the web app, container for the API, staged deploys
 
-- Status: Proposed (supersedes ADR-0003 when accepted)
+- Status: Accepted, supersedes ADR-0003
 - Date: 2026-12-08
 - Deciders: Maksym Charuk
 
@@ -20,7 +20,7 @@ Criteria: what a real product team would do, no paid services, one origin for th
 4. **Keep the single service**: simplest, but has the four gaps above.
 
 ## Decision
-We propose option 1.
+We will use option 1.
 
 ```
 Browser ──> Cloudflare Worker ──> static files (CDN)

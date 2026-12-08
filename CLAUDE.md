@@ -6,7 +6,7 @@ Example domain (assumption, see the delivery plan): a field-service **visit boar
 
 ## Stack and architecture
 - Angular 22 (standalone, signals, zoneless), strict TypeScript, Node 24 (`.nvmrc`)
-- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: Render and Neon free plans, with the API also serving the web app (ADR-0003). ADR-0009 proposes moving to a CDN, an API container and staged deploys
+- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: moving to Cloudflare for the web app, an API container on Render, and Neon, with staging and production (ADR-0009). Until that works, one Render service runs everything (ADR-0003)
 - Offline: Angular service worker for the app shell, IndexedDB for visits and the outbox (ADR-0005)
 - npm workspaces: `apps/web` (Angular), `apps/api` (Fastify), `packages/contracts` (zod schemas shared by both)
 - The web app is a modular monolith, see ADR-0002. Folders by domain: `apps/web/src/app/<domain>/{feature,ui,data-access,util}`, shared code in `apps/web/src/app/shared`. Domains may depend on shared, never on another domain's internals. ESLint enforces this.
@@ -27,6 +27,7 @@ CI runs these same scripts.
 | Create a migration after changing `apps/api/src/db/schema.ts` | `npm run db:generate -- --name <what_changed>` |
 | List all translatable text (then update `messages.uk.xlf`) | `npm run i18n:extract` |
 | Production build of the web app, both locales | `npm run build` |
+| Build the API image, then test it (needs `DATABASE_URL`) | `npm run image:build`, then `scripts/smoke-test-api-image.sh lead-practices-golden-api` |
 | E2E + axe against the production build (Playwright); needs a build and a migrated database | `npm run e2e` |
 
 ## Production first

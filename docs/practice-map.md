@@ -5,6 +5,7 @@ Where each `lead-practices` skill is applied in this repo. Add a row when a chan
 | Skill | Example |
 |---|---|
 | `delivery-ci-pipeline-quality-gates` | [CI workflow](../.github/workflows/ci.yml) |
+| `delivery-cloud-hosting-config` | [API image](../apps/api/Dockerfile): non-root, only production files; [smoke test](../scripts/smoke-test-api-image.sh) |
 | `dev-a11y-wcag-keyboard-aria` | [Status page](../apps/web/src/app/system/feature/status-page.html): live region, focus kept while loading; [axe checks](../e2e/status.spec.ts) |
 | `dev-angular-components-di` | [Container](../apps/web/src/app/system/feature/status-page.ts) and [presentational](../apps/web/src/app/system/ui/status-summary.ts) components |
 | `dev-angular-state`, `dev-state-data-flow` | [Status store](../apps/web/src/app/system/data-access/status-store.ts): private signal, status as a union |
