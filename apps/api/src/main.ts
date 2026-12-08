@@ -12,6 +12,7 @@ const webRoot = fileURLToPath(new URL('../../web/dist/web/browser', import.meta.
 const app = await buildApp({
   db,
   webRoot,
+  version: config.version,
   originSecret: config.originSecret,
   logger: loggerOptions,
 });

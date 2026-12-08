@@ -16,6 +16,9 @@ COPY packages/contracts packages/contracts
 COPY apps/api/package.json apps/api/
 COPY apps/api/drizzle apps/api/drizzle
 COPY apps/api/src apps/api/src
+# Reported by /api/health, so a deploy can tell when this version is live.
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
 USER node
 EXPOSE 3000
 # Node runs the TypeScript directly (ADR-0008). To apply migrations with the same image, run

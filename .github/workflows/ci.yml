@@ -77,6 +77,13 @@ jobs:
       - run: npm run db:seed
       # Runs the built web app and API, and includes the axe checks.
       - run: npm run e2e
+      # Every environment gets these exact files.
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-build
+          path: apps/web/dist/web/browser/
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -120,6 +127,7 @@ jobs:
           docker build --file apps/api/Dockerfile --tag api:tested
           --label org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           --label org.opencontainers.image.revision=${{ github.sha }}
+          --build-arg APP_VERSION=${{ github.sha }}
           .
       - run: scripts/smoke-test-api-image.sh api:tested
       - if: github.ref == 'refs/heads/main'
@@ -140,6 +148,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       packages: write
+    outputs:
+      image: ${{ steps.digest.outputs.image }}
     env:
       IMAGE: ghcr.io/${{ github.repository }}-api:${{ github.sha }}
     steps:
@@ -152,4 +162,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - run: docker tag api:tested "$IMAGE"
       - run: docker push "$IMAGE"
-      - run: docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+      - id: digest
+        run: |
+          image=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "$image" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-staging:
+    name: Staging
+    needs: publish-api-image
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      image: ${{ needs.publish-api-image.outputs.image }}
+    secrets: inherit
