@@ -30,14 +30,14 @@ There is no hard deadline. Estimates are ranges with a confidence level; re-fore
 | 3 | Reference quality | Real-user monitoring, SLOs, security review, completed practice map, onboarding guide | 3-5 wks, 50% | Set after milestone 2 |
 
 ### Milestone 1: first tasks
-1. **Built, waiting for a first CI run on GitHub.** Scaffold the three workspaces (Angular 22, Fastify, contracts) with every script listed in `CLAUDE.md`, strict compiler options, lint boundaries, the bundle budget and a first migration. Done when CI is green.
-2. Hosting spike, 1 day at most: deploy the scaffold to Render with a Neon database. Check SSE, sleep and wake-up, and whether a card is needed. Accept or replace ADR-0003 based on the result.
+1. **Done.** Scaffold the three workspaces (Angular 22, Fastify, contracts) with every script listed in `CLAUDE.md`, strict compiler options, lint boundaries, the bundle budget and a first migration. Done when CI is green.
+2. **Done, see the results in ADR-0003.** Hosting spike, 1 day at most: deploy the scaffold to Render with a Neon database. Check SSE, sleep and wake-up, and whether a card is needed. Accept or replace ADR-0003 based on the result.
 3. Build the read-only visit list end to end: table and synthetic data, shared schema, API endpoint, data-access service, all UI states, English and Ukrainian, component and E2E tests with axe.
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|
-| Free hosting sleeps, breaks long SSE streams or changes its terms | High | Medium | Hosting spike; reconnect and catch up by design; standard Node and PostgreSQL so we can move (ADR-0003) | Lead |
+| Free hosting sleeps and ends open SSE streams (confirmed), or changes its terms | High | Medium | Keep-awake request while the board is visible; reconnect and catch up by design; standard Node and PostgreSQL so we can move (ADR-0003) | Lead |
 | Visitors misuse the public demo | Medium | Medium | Synthetic data only, rate limits, regular data reset (ADR-0006) | Lead |
 | iOS Safari evicts IndexedDB or suspends the app, losing unsynced changes | Medium | High | Show the unsynced count, flush on start, focus and reconnect, test on a real iPhone (ADR-0005) | Lead |
 | Personal data on a lost or shared device | Medium | High | Store the minimum, expire it, clear it on logout (ADR-0006) | Lead |
