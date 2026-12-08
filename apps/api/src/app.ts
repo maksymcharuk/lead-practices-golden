@@ -3,6 +3,7 @@ import { systemStatusSchema, type SystemStatus } from '@app/contracts';
 import { sql } from 'drizzle-orm';
 import Fastify, { type FastifyError, type FastifyServerOptions } from 'fastify';
 import type { Database } from './db/client.ts';
+import { registerSpikeStream } from './spike-stream.ts';
 import { registerWebApp } from './web-app.ts';
 
 interface AppOptions {
@@ -53,6 +54,7 @@ export async function buildApp({ db, webRoot, logger = false }: AppOptions) {
     return systemStatusSchema.parse({ database, checkedAt: new Date().toISOString() });
   });
 
+  registerSpikeStream(app);
   await registerWebApp(app, webRoot);
   return app;
 }
