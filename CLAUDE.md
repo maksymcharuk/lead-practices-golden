@@ -6,7 +6,7 @@ Example domain (assumption, see the delivery plan): a field-service **visit boar
 
 ## Stack and architecture
 - Angular 22 (standalone, signals, zoneless), strict TypeScript, Node 24 (`.nvmrc`)
-- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: Render and Neon free plans, with the API also serving the web app (ADR-0003)
+- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: Render and Neon free plans, with the API also serving the web app (ADR-0003). ADR-0009 proposes moving to a CDN, an API container and staged deploys
 - Offline: Angular service worker for the app shell, IndexedDB for visits and the outbox (ADR-0005)
 - npm workspaces: `apps/web` (Angular), `apps/api` (Fastify), `packages/contracts` (zod schemas shared by both)
 - The web app is a modular monolith, see ADR-0002. Folders by domain: `apps/web/src/app/<domain>/{feature,ui,data-access,util}`, shared code in `apps/web/src/app/shared`. Domains may depend on shared, never on another domain's internals. ESLint enforces this.
@@ -28,6 +28,9 @@ CI runs these same scripts.
 | List all translatable text (then update `messages.uk.xlf`) | `npm run i18n:extract` |
 | Production build of the web app, both locales | `npm run build` |
 | E2E + axe against the production build (Playwright); needs a build and a migrated database | `npm run e2e` |
+
+## Production first
+This repo is an example for real products. Choose what a real product team would do, not the shortest route to a demo. Where a free plan forces a compromise, name it in the ADR.
 
 ## Code conventions
 - Node runs the API's TypeScript directly, without a build. Import with `.ts` extensions and avoid syntax that needs compiling, such as `enum`.

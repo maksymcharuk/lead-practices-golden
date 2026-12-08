@@ -1,6 +1,6 @@
 # Delivery plan: lead-practices-golden
 
-_Last updated: 2026-12-07 · Owner: Maksym Charuk (lead)_
+_Last updated: 2026-12-08 · Owner: Maksym Charuk (lead)_
 
 ## Goal and success metrics
 - Outcome: a developer or lead can open this repo and see each `lead-practices` convention applied in a realistic app.
@@ -25,14 +25,15 @@ There is no hard deadline. Estimates are ranges with a confidence level; re-fore
 
 | # | Milestone | Contents (thin vertical slices) | Estimate | Target |
 |---|---|---|---|---|
-| 1 | Walking skeleton | Web and API scaffold with green CI, database, demo sign-in, read-only visit list in both languages, automatic deploy, error reporting | 3-4 wks, 70% | 2026-12-28 at the earliest |
+| 1 | Walking skeleton | Web and API scaffold with green CI, database, demo sign-in, read-only visit list in both languages, staging and production with automatic deploys, error reporting | 4-5 wks, 70% | 2027-01-04 at the earliest |
 | 2 | Live and offline | Assign a visit, live updates over SSE, offline visit list, offline status updates with sync and conflict handling | 4-7 wks, 60% | Set after milestone 1 |
 | 3 | Reference quality | Real-user monitoring, SLOs, security review, completed practice map, onboarding guide | 3-5 wks, 50% | Set after milestone 2 |
 
 ### Milestone 1: first tasks
 1. **Done.** Scaffold the three workspaces (Angular 22, Fastify, contracts) with every script listed in `CLAUDE.md`, strict compiler options, lint boundaries, the bundle budget and a first migration. Done when CI is green.
 2. **Done, see the results in ADR-0003.** Hosting spike, 1 day at most: deploy the scaffold to Render with a Neon database. Check SSE, sleep and wake-up, and whether a card is needed. Accept or replace ADR-0003 based on the result.
-3. Build the read-only visit list end to end: table and synthetic data, shared schema, API endpoint, data-access service, all UI states, English and Ukrainian, component and E2E tests with axe.
+3. Build the production setup in ADR-0009, in small pull requests: API image, Worker, staging, production, then security scanning. Remove the single-service setup once production works.
+4. Build the read-only visit list end to end: table and synthetic data, shared schema, API endpoint, data-access service, all UI states, English and Ukrainian, component and E2E tests with axe.
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation | Owner |
@@ -50,11 +51,12 @@ There is no hard deadline. Estimates are ranges with a confidence level; re-fore
 ## Dependencies
 | Needs | From | By when | Status |
 |---|---|---|---|
-| Product domain confirmed | Lead | Before milestone 1, task 3 | Done |
+| Product domain confirmed | Lead | Before milestone 1, task 4 | Done |
 | GitHub repository with required CI checks on `main` | Lead | Milestone 1, task 1 | Open |
 | Free Render and Neon accounts | Lead | Milestone 1, task 2 | Done |
-| Ukrainian translation reviewer | Lead | Milestone 1, task 3 | Done |
+| Free Cloudflare account, and deploy credentials in GitHub | Lead | Milestone 1, task 3 | Open |
+| Ukrainian translation reviewer | Lead | Milestone 1, task 4 | Done |
 
 ## Cadence
 - Weekly planning and demo; the lead updates this plan afterwards.
-- Release: continuous, on every merge to `main`. Rollback: redeploy the previous release or turn the feature flag off.
+- Release: continuous, on every merge to `main`, through staging once ADR-0009 is in place. Rollback: redeploy the previous release or turn the feature flag off.
