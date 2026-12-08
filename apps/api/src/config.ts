@@ -9,6 +9,7 @@ const envSchema = z
     HOST: z.string().default('127.0.0.1'),
     PORT: z.coerce.number().int().positive().default(3000),
     DATABASE_URL: z.url().optional(),
+    ORIGIN_SECRET: z.string().min(32).optional(),
   })
   .transform((env, ctx) => {
     if (env.NODE_ENV === 'production' && !env.DATABASE_URL) {
@@ -19,6 +20,7 @@ const envSchema = z
       host: env.HOST,
       port: env.PORT,
       databaseUrl: env.DATABASE_URL ?? LOCAL_DATABASE_URL,
+      originSecret: env.ORIGIN_SECRET,
     };
   });
 

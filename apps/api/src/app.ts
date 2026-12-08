@@ -3,16 +3,20 @@ import { systemStatusSchema, type SystemStatus } from '@app/contracts';
 import { sql } from 'drizzle-orm';
 import Fastify, { type FastifyError, type FastifyServerOptions } from 'fastify';
 import type { Database } from './db/client.ts';
+import { registerOriginGuard } from './origin-guard.ts';
 import { registerWebApp } from './web-app.ts';
 
 interface AppOptions {
   db: Database;
   webRoot: string;
+  /** Optional until the single-service setup is gone (ADR-0009). */
+  originSecret?: string | undefined;
   logger?: FastifyServerOptions['logger'];
 }
 
-export async function buildApp({ db, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, webRoot, originSecret, logger = false }: AppOptions) {
   const app = Fastify({ logger });
+  if (originSecret) registerOriginGuard(app, originSecret);
 
   await app.register(helmet, {
     contentSecurityPolicy: {

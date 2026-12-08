@@ -21,7 +21,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run typecheck --workspaces && tsc -p e2e",
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build -w web",
+    "build": "npm run build -w web && cp apps/edge/_headers apps/web/dist/web/browser/",
     "image:build": "docker build --file apps/api/Dockerfile --tag lead-practices-golden-api .",
     "i18n:extract": "npm run i18n:extract -w web",
     "e2e": "playwright test"

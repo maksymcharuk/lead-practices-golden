@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "lead-practices-golden",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../web/dist/web/browser",
+    "binding": "ASSETS",
+    // Files are served straight from the CDN. The Worker runs for these paths and when no file matches.
+    "run_worker_first": ["/", "/api/*"],
+  },
+  // Local development. Must match the API's ORIGIN_SECRET if that is set.
+  "vars": { "API_ORIGIN": "http://localhost:3000", "ORIGIN_SECRET": "" },
+}

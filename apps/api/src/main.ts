@@ -9,7 +9,12 @@ const { db, close } = connect(config.databaseUrl, (error) => {
   console.warn('Idle database connection closed', describeError(error));
 });
 const webRoot = fileURLToPath(new URL('../../web/dist/web/browser', import.meta.url));
-const app = await buildApp({ db, webRoot, logger: loggerOptions });
+const app = await buildApp({
+  db,
+  webRoot,
+  originSecret: config.originSecret,
+  logger: loggerOptions,
+});
 app.addHook('onClose', close);
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
