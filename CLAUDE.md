@@ -8,7 +8,7 @@ Example domain (assumption, see the delivery plan): a field-service **visit boar
 - Angular 22 (standalone, signals, zoneless), strict TypeScript, Node 24 (`.nvmrc`)
 - State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: moving to Cloudflare for the web app, an API container on Render, and Neon, with staging and production (ADR-0009). Until that works, one Render service runs everything (ADR-0003)
 - Offline: Angular service worker for the app shell, IndexedDB for visits and the outbox (ADR-0005)
-- npm workspaces: `apps/web` (Angular), `apps/api` (Fastify), `packages/contracts` (zod schemas shared by both)
+- npm workspaces: `apps/web` (Angular), `apps/api` (Fastify), `apps/edge` (Cloudflare Worker that serves the web build and forwards `/api`), `packages/contracts` (zod schemas shared by both)
 - The web app is a modular monolith, see ADR-0002. Folders by domain: `apps/web/src/app/<domain>/{feature,ui,data-access,util}`, shared code in `apps/web/src/app/shared`. Domains may depend on shared, never on another domain's internals. ESLint enforces this.
 
 ## Commands
@@ -34,6 +34,7 @@ CI runs these same scripts.
 This repo is an example for real products. Choose what a real product team would do, not the shortest route to a demo. Where a free plan forces a compromise, name it in the ADR.
 
 ## Code conventions
+- Security and cache headers for web files live in `apps/edge/_headers`. Until the single-service setup is removed, `apps/api/src/app.ts` has its own copy of the Content Security Policy: change both.
 - Node runs the API's TypeScript directly, without a build. Import with `.ts` extensions and avoid syntax that needs compiling, such as `enum`.
 - Import `zod/mini`, not `zod`, in code that reaches the web app. The full version breaks the bundle budget.
 - `strict`, `strictTemplates` and `noUncheckedIndexedAccess` on; `unknown` over `any`.
@@ -52,6 +53,7 @@ Customer names, addresses and phone numbers are personal data.
 - Synthetic data only in this repo, its fixtures and every deployed environment.
 - No personal data in URLs, logs, error reports, analytics or `localStorage`.
 - No tokens in browser storage and no secrets in the bundle or the repo.
+- With `ORIGIN_SECRET` set, the API rejects every request that did not come through the Worker, except the health check (ADR-0009).
 - The API checks permissions on every request; hiding a button is not access control.
 - The service worker caches the app shell only, never API responses.
 - Logout clears IndexedDB in every tab, after warning about unsynced changes.

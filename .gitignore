@@ -16,3 +16,4 @@ apps/web/src/locale/messages.xlf
 .mcp.json
 skills-lock.json
 .claude/skills/neon-postgres/
+.wrangler/

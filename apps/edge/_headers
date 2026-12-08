@@ -1,0 +1,19 @@
+# Applied by Cloudflare to the web app's files. The build copies this next to them.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; require-trusted-types-for 'script'; trusted-types angular angular#bundler
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+
+# The build puts a content hash in these file names. Service worker files will need an exception.
+/en/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/en/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/uk/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/uk/*.css
+  Cache-Control: public, max-age=31536000, immutable

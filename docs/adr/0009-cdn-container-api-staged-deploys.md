@@ -45,6 +45,7 @@ Browser ──> Cloudflare Worker ──> static files (CDN)
 - Positive: the page loads quickly worldwide even while the API sleeps, and production only gets what passed on staging.
 - Negative: three providers and more configuration. The API and web app deploy one after the other, so the API must always support the previous web version.
 - Accepted limits of free plans, which a real product would pay to remove: the API sleeps when idle, runs as a single instance and has no uptime guarantee. Neon keeps only 6 hours of restore history. Both API services share 750 hours a month, so they cannot both stay awake all month.
-- Follow-ups: check that SSE streams pass through the Worker; repeat the sleep measurements from ADR-0003, whose keep-awake and reconnect rules still apply.
+- Checked locally: SSE events pass through the Worker without buffering, and the API notices within about 3 seconds when a client leaves.
+- Follow-ups: repeat that check on staging; repeat the sleep measurements from ADR-0003, whose keep-awake and reconnect rules still apply.
 - Follow-ups: web previews for pull requests in milestone 3.
 - Revisit when: real users depend on the app, or a custom domain is added.

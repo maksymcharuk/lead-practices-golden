@@ -9,6 +9,7 @@ export default defineConfig(
     'apps/web/src/index.html',
     '**/dist/',
     '**/.angular/',
+    '**/.wrangler/',
     '**/playwright-report/',
     '**/test-results/',
   ]),
@@ -20,6 +21,7 @@ export default defineConfig(
       parserOptions: {
         project: [
           'apps/api/tsconfig.json',
+          'apps/edge/test/tsconfig.json',
           'apps/web/tsconfig.{app,spec}.json',
           'packages/*/tsconfig.json',
           'e2e/tsconfig.json',
