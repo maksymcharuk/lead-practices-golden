@@ -27,5 +27,6 @@ We will use option 1.
 ## Consequences
 - Positive: behaves the same in all supported browsers.
 - Negative: changes sync only while the app is open. Data evicted by the browser before syncing is lost, which is why the unsynced count must be visible.
+- Follow-ups: handle reconnecting and the host's sleep as described in ADR-0003.
 - Follow-ups: send SSE requests with `ngsw-bypass` so the service worker leaves them alone; prepare a service worker kill switch before the first offline release.
 - Revisit when: users edit the same text together, or clients need to send several messages per second.
