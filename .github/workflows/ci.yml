@@ -163,8 +163,10 @@ jobs:
       - run: docker tag api:tested "$IMAGE"
       - run: docker push "$IMAGE"
       - id: digest
+        # The image also has a digest under its local name, so pick the one in the registry.
         run: |
-          image=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+          image=$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE" |
+            grep --fixed-strings "${IMAGE%:*}@")
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "$image" >> "$GITHUB_STEP_SUMMARY"
 
