@@ -1,0 +1,88 @@
+# Deploys one tested build to one environment (ADR-0009). Setup and rollback: docs/deployment.md
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      image:
+        description: API image, identified by its digest
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Migrate, deploy and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ vars.APP_URL }}
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      IMAGE: ${{ inputs.image }}
+      APP_URL: ${{ vars.APP_URL }}
+      API_ORIGIN: ${{ vars.API_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-build
+          path: apps/web/dist/web/browser
+
+      - name: Apply migrations and load synthetic data
+        run: |
+          docker run --rm --env DATABASE_URL "$IMAGE" node apps/api/src/db/migrate.ts
+          docker run --rm --env DATABASE_URL "$IMAGE" node apps/api/src/db/seed.ts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_DIRECT }}
+
+      # The API goes first, so it must always support the previous web version.
+      - name: Deploy the API
+        run: scripts/deploy-api.sh "$IMAGE" "$GITHUB_SHA"
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+
+      # The Render service is configured with this tag, so a manual redeploy there uses the same image.
+      - name: Point the environment's image tag at this version
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "${IMAGE%@*}:$ENVIRONMENT" "$IMAGE"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Deploy the web app
+        run: scripts/deploy-web.sh "$ENVIRONMENT" "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
+          WRANGLER_SEND_METRICS: 'false'
+
+      - run: npx playwright install --with-deps
+      - name: Run the browser tests against the live site
+        run: npm run e2e
+        env:
+          E2E_BASE_URL: ${{ vars.APP_URL }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report-${{ inputs.environment }}
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -9,12 +9,19 @@ import { registerWebApp } from './web-app.ts';
 interface AppOptions {
   db: Database;
   webRoot: string;
+  version?: string;
   /** Optional until the single-service setup is gone (ADR-0009). */
   originSecret?: string | undefined;
   logger?: FastifyServerOptions['logger'];
 }
 
-export async function buildApp({ db, webRoot, originSecret, logger = false }: AppOptions) {
+export async function buildApp({
+  db,
+  webRoot,
+  version = 'dev',
+  originSecret,
+  logger = false,
+}: AppOptions) {
   const app = Fastify({ logger });
   if (originSecret) registerOriginGuard(app, originSecret);
 
@@ -43,7 +50,7 @@ export async function buildApp({ db, webRoot, originSecret, logger = false }: Ap
   });
 
   // For the host's health checks. It must not query the database, or Neon never sleeps (ADR-0003).
-  app.get('/api/health', () => ({ status: 'ok' }));
+  app.get('/api/health', () => ({ status: 'ok', version }));
 
   app.get('/api/status', async (request, reply): Promise<SystemStatus> => {
     let database: SystemStatus['database'] = 'up';

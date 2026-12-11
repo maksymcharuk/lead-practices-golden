@@ -7,7 +7,7 @@ const { db, close } = connect(inject('databaseUrl'), console.error);
 let app: Awaited<ReturnType<typeof buildApp>>;
 
 beforeAll(async () => {
-  app = await buildApp({ db, webRoot: '/does-not-exist', originSecret });
+  app = await buildApp({ db, webRoot: '/does-not-exist', version: '1.2.3', originSecret });
 });
 
 afterAll(async () => {
@@ -33,7 +33,8 @@ describe('origin guard', () => {
     expect((await app.inject({ url: '/api/status', headers })).statusCode).toBe(403);
   });
 
-  it('lets the host check health without the secret', async () => {
-    expect((await app.inject('/api/health')).statusCode).toBe(200);
+  it('lets the host and the deploy check health without the secret', async () => {
+    const response = await app.inject('/api/health');
+    expect(response.json()).toEqual({ status: 'ok', version: '1.2.3' });
   });
 });

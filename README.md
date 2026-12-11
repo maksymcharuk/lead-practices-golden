@@ -26,4 +26,5 @@ docker run --rm --network host --ipc=host --user $(id -u):$(id -g) -e HOME=/tmp 
 - [CLAUDE.md](CLAUDE.md): conventions, commands, quality bar
 - [docs/delivery-plan.md](docs/delivery-plan.md): milestones and risks
 - [docs/adr/](docs/adr/): decisions and the reasons behind them
+- [docs/deployment.md](docs/deployment.md): pipeline, configuration and rollback
 - [docs/practice-map.md](docs/practice-map.md): which code demonstrates which practice

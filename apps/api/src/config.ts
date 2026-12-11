@@ -5,6 +5,7 @@ const LOCAL_DATABASE_URL = 'postgres://app:app@localhost:55432/app';
 
 const envSchema = z
   .object({
+    APP_VERSION: z.string().default('dev'),
     NODE_ENV: z.string().default('development'),
     HOST: z.string().default('127.0.0.1'),
     PORT: z.coerce.number().int().positive().default(3000),
@@ -17,6 +18,7 @@ const envSchema = z
       return z.NEVER;
     }
     return {
+      version: env.APP_VERSION,
       host: env.HOST,
       port: env.PORT,
       databaseUrl: env.DATABASE_URL ?? LOCAL_DATABASE_URL,

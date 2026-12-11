@@ -75,7 +75,7 @@ The team (a lead and two developers) is hypothetical. The review rules below sho
 - Trunk-based; branches live < 2 days; PRs < 400 changed lines where possible.
 - 1 approval required. The lead must be author or approver for auth, storage, service worker, CSP and CI changes.
 - Label review comments `blocker:`, `suggestion:` or `nit:` and explain the impact.
-- Merges to `main` deploy automatically once hosting is set up. Unfinished work goes behind a feature flag with an owner and a removal date.
+- Merges to `main` deploy automatically, see `docs/deployment.md`. Unfinished work goes behind a feature flag with an owner and a removal date.
 - Work is tracked in GitHub Issues.
 
 ## Definition of Done
