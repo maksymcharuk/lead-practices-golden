@@ -34,6 +34,12 @@ jobs:
       APP_URL: ${{ vars.APP_URL }}
       API_ORIGIN: ${{ vars.API_ORIGIN }}
     steps:
+      - name: Check the image reference
+        run: |
+          if [[ $IMAGE != "ghcr.io/$GITHUB_REPOSITORY-api@sha256:"* ]]; then
+            echo "Expected this repository's API image, pinned by digest. Got: $IMAGE" >&2
+            exit 1
+          fi
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
