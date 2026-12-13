@@ -32,7 +32,7 @@ There is no hard deadline. Estimates are ranges with a confidence level; re-fore
 ### Milestone 1: first tasks
 1. **Done.** Scaffold the three workspaces (Angular 22, Fastify, contracts) with every script listed in `CLAUDE.md`, strict compiler options, lint boundaries, the bundle budget and a first migration. Done when CI is green.
 2. **Done, see the results in ADR-0003.** Hosting spike, 1 day at most: deploy the scaffold to Render with a Neon database. Check SSE, sleep and wake-up, and whether a card is needed. Accept or replace ADR-0003 based on the result.
-3. **In progress.** Build the production setup in ADR-0009, in small pull requests: API image, Worker, staging, production, then security scanning. Remove the single-service setup once production works.
+3. **In progress.** Build the production setup in ADR-0009, in small pull requests: API image (done), Worker (done), staging (done), production, then security scanning. Remove the single-service setup once production works.
 4. Build the read-only visit list end to end: table and synthetic data, shared schema, API endpoint, data-access service, all UI states, English and Ukrainian, component and E2E tests with axe.
 
 ## Risks

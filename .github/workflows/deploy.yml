@@ -11,6 +11,10 @@ on:
         description: API image, identified by its digest
         type: string
         required: true
+      tests:
+        description: Which browser tests to run against the live site (a Playwright --grep pattern)
+        type: string
+        default: '.'
 
 permissions: {}
 
@@ -41,6 +45,14 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v7
+      - name: Check the environment's settings
+        run: scripts/check-deploy-config.sh
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          DATABASE_URL_DIRECT: ${{ secrets.DATABASE_URL_DIRECT }}
+          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -82,8 +94,9 @@ jobs:
 
       - run: npx playwright install --with-deps
       - name: Run the browser tests against the live site
-        run: npm run e2e
+        run: npm run e2e -- --grep "$TESTS"
         env:
+          TESTS: ${{ inputs.tests }}
           E2E_BASE_URL: ${{ vars.APP_URL }}
       - uses: actions/upload-artifact@v7
         if: failure()

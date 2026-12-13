@@ -1,6 +1,6 @@
 # Deployment
 
-How the setup in [ADR-0009](adr/0009-cdn-container-api-staged-deploys.md) is deployed, configured and rolled back. Staging comes first; production will be added once staging works. Until then, the original Render service in `render.yaml` stays live (ADR-0003).
+How the setup in [ADR-0009](adr/0009-cdn-container-api-staged-deploys.md) is deployed, configured and rolled back. Until the new production setup has proved itself, the original Render service in `render.yaml` also stays live (ADR-0003).
 
 ## What happens on a merge to `main`
 1. [CI](../.github/workflows/ci.yml) runs every check, then publishes the tested API image.
@@ -8,6 +8,9 @@ How the setup in [ADR-0009](adr/0009-cdn-container-api-staged-deploys.md) is dep
 3. It deploys the API image to Render and waits for the new version.
 4. It deploys the web build and the Worker to Cloudflare.
 5. It runs the browser tests against the live staging site.
+6. If staging passed, it repeats steps 2 to 4 for production with the same image and files, then runs the tests tagged `@smoke`. These must only read data.
+
+Each deploy first checks that the environment's settings are present and well formed, and names any that are not.
 
 A failure stops the pipeline at that step. Earlier steps are not undone, so each migration must also work with the previous release.
 
@@ -16,7 +19,7 @@ Each environment has its own values. Never reuse a secret between environments.
 
 | GitHub environment | Name | Value |
 |---|---|---|
-| Variable | `APP_URL` | Worker address, without a final slash |
+| Variable | `APP_URL` | Worker address, without a final slash: `https://lead-practices-golden-<environment>.<subdomain>.workers.dev` for staging, `https://lead-practices-golden.<subdomain>.workers.dev` for production |
 | Variable | `API_ORIGIN` | Render address of the API, without a final slash |
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | From the Cloudflare dashboard |
 | Secret | `CLOUDFLARE_API_TOKEN` | Token from the "Edit Cloudflare Workers" template, limited to this account |
@@ -31,7 +34,7 @@ Each environment has its own values. Never reuse a secret between environments.
 | `DATABASE_URL` | Neon pooled connection string |
 | `ORIGIN_SECRET` | The same value as in GitHub |
 
-Only the `main` branch may deploy to a GitHub environment.
+Only the `main` branch may deploy to a GitHub environment. Render reports its own deploys to GitHub under names like `main - <service>`; the pipeline does not use those.
 
 ## Roll back
 Reverting the pull request is the normal way: it goes through every check and takes one pipeline run. If that is too slow:

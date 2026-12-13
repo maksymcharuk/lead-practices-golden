@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('opens a deep link with the security headers in place', async ({ page }) => {
+test('opens a deep link with the security headers in place @smoke', async ({ page }) => {
   const response = await page.goto('/uk/any/client/route');
   expect(response?.status()).toBe(200);
   expect(response?.headers()['content-security-policy']).toContain("script-src 'self'");

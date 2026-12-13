@@ -18,7 +18,9 @@ for (const { code, heading, working } of locales) {
   test.describe(code, () => {
     test.use({ locale: code });
 
-    test('opens in the browser language and reaches the API and database', async ({ page }) => {
+    test('opens in the browser language and reaches the API and database @smoke', async ({
+      page,
+    }) => {
       const problems: string[] = [];
       page.on('console', (message) => {
         if (message.type() === 'error') problems.push(message.text());
