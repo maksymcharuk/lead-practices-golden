@@ -181,3 +181,18 @@ jobs:
       environment: staging
       image: ${{ needs.publish-api-image.outputs.image }}
     secrets: inherit
+
+  # Gets the same image and web files that passed on staging.
+  deploy-production:
+    name: Production
+    needs: [publish-api-image, deploy-staging]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: production
+      image: ${{ needs.publish-api-image.outputs.image }}
+      # Staging already ran every test. Production gets a quick check that only reads data.
+      tests: '@smoke'
+    secrets: inherit

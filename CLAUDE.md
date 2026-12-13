@@ -6,7 +6,7 @@ Example domain (assumption, see the delivery plan): a field-service **visit boar
 
 ## Stack and architecture
 - Angular 22 (standalone, signals, zoneless), strict TypeScript, Node 24 (`.nvmrc`)
-- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: moving to Cloudflare for the web app, an API container on Render, and Neon, with staging and production (ADR-0009). Until that works, one Render service runs everything (ADR-0003)
+- State: signal-based services (ADR-0004). API: REST + Server-Sent Events on Fastify, with PostgreSQL through Drizzle (ADR-0008). Hosting: Cloudflare for the web app, an API container on Render, and Neon, with staging and production (ADR-0009). The original single Render service stays live until production has proved itself (ADR-0003)
 - Offline: Angular service worker for the app shell, IndexedDB for visits and the outbox (ADR-0005)
 - npm workspaces: `apps/web` (Angular), `apps/api` (Fastify), `apps/edge` (Cloudflare Worker that serves the web build and forwards `/api`), `packages/contracts` (zod schemas shared by both)
 - The web app is a modular monolith, see ADR-0002. Folders by domain: `apps/web/src/app/<domain>/{feature,ui,data-access,util}`, shared code in `apps/web/src/app/shared`. Domains may depend on shared, never on another domain's internals. ESLint enforces this.
