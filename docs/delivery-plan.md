@@ -1,6 +1,6 @@
 # Delivery plan: lead-practices-golden
 
-_Last updated: 2026-12-08 · Owner: Maksym Charuk (lead)_
+_Last updated: 2026-12-13 · Owner: Maksym Charuk (lead)_
 
 ## Goal and success metrics
 - Outcome: a developer or lead can open this repo and see each `lead-practices` convention applied in a realistic app.
@@ -34,6 +34,25 @@ There is no hard deadline. Estimates are ranges with a confidence level; re-fore
 2. **Done, see the results in ADR-0003.** Hosting spike, 1 day at most: deploy the scaffold to Render with a Neon database. Check SSE, sleep and wake-up, and whether a card is needed. Accept or replace ADR-0003 based on the result.
 3. **In progress.** Build the production setup in ADR-0009, in small pull requests: API image (done), Worker (done), staging (done), production, then security scanning. Remove the single-service setup once production works.
 4. Build the read-only visit list end to end: table and synthetic data, shared schema, API endpoint, data-access service, all UI states, English and Ukrainian, component and E2E tests with axe.
+
+## Real-product practices
+This is a learning reference, so free plans are accepted with their limits (ADR-0009 lists them). Every other practice is covered as it would be for a client.
+
+| Practice | Milestone |
+|---|---|
+| Code scanning (CodeQL), Dependabot, secret scanning, GitHub Actions pinned to commit hashes | 1 |
+| Container image scanning, SBOM and build provenance for the API image | 1 |
+| Separate database role for the running API: it can read and write data, but not change the schema | 1 |
+| Sign-in, sessions and server-side permission checks (ADR-0006) | 1 |
+| Error tracking with source maps, without personal data | 1 |
+| Infrastructure as code for Cloudflare, Render, Neon and GitHub settings, replacing dashboard setup | 2 |
+| Secret rotation schedule and an access register (who can reach which account) | 2 |
+| Logs, metrics, uptime alerts, real-user monitoring and SLOs | 3 |
+| Incident process, runbooks, recovery targets and a rehearsed database restore | 3 |
+| Load test at expected peak traffic; manual accessibility audit with a screen reader | 3 |
+| Privacy review: records of processing, data processing agreements, data kept in the EU | 3 |
+| Web previews for each pull request | 3 |
+| Handover package: transfer checklist, accounts owned by the client, all secrets rotated at transfer | 3 |
 
 ## Risks
 | Risk | Likelihood | Impact | Mitigation | Owner |
